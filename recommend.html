@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Crop Recommendation{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Crop Recommendation</h1>
+  <p>Enter your soil and climate parameters:</p>
+  <form method="POST">
+    <label>Nitrogen (N, kg/ha)</label>
+    <input type="number" step="any" name="N" required value="{{ result.inputs.N if result and not result.error else '' }}">
+    <label>Phosphorous (P, kg/ha)</label>
+    <input type="number" step="any" name="P" required value="{{ result.inputs.P if result and not result.error else '' }}">
+    <label>Potassium (K, kg/ha)</label>
+    <input type="number" step="any" name="K" required value="{{ result.inputs.K if result and not result.error else '' }}">
+    <label>Temperature (°C)</label>
+    <input type="number" step="any" name="temperature" required value="{{ result.inputs.temperature if result and not result.error else '' }}">
+    <label>Humidity (%)</label>
+    <input type="number" step="any" name="humidity" required value="{{ result.inputs.humidity if result and not result.error else '' }}">
+    <label>pH value</label>
+    <input type="number" step="any" name="ph" required value="{{ result.inputs.ph if result and not result.error else '' }}">
+    <label>Rainfall (mm)</label>
+    <input type="number" step="any" name="rainfall" required value="{{ result.inputs.rainfall if result and not result.error else '' }}">
+    <button type="submit">Predict Best Crop</button>
+  </form>
+</div>
+
+{% if result %}
+  {% if result.error %}
+    <div class="card result-box not-suitable"><b>Error:</b> {{ result.error }}</div>
+  {% else %}
+    <div class="card">
+      <h2>Recommended Crop: <span class="badge">{{ result.top_crop }}</span></h2>
+      <p>Confidence: <b>{{ result.confidence }}%</b></p>
+      <h3>Top 5 Predictions</h3>
+      <table>
+        <tr><th>Crop</th><th>Confidence (%)</th></tr>
+        {% for crop, conf in result.top5 %}
+        <tr><td>{{ crop }}</td><td>{{ conf }}</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+  {% endif %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>OptiCrop - {% block title %}{% endblock %}</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f4f7f2; color: #223; }
+  nav { background: #2e7d32; padding: 14px 30px; display: flex; align-items: center; gap: 24px; }
+  nav a { color: #fff; text-decoration: none; font-weight: 500; }
+  nav a:hover { text-decoration: underline; }
+  .brand { font-size: 20px; font-weight: 700; margin-right: auto; }
+  .container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+  .card { background: #fff; border-radius: 10px; padding: 25px 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 20px; }
+  h1 { color: #2e7d32; }
+  form label { display: block; margin-top: 12px; font-weight: 600; font-size: 14px; }
+  form input, form select { width: 100%; padding: 8px 10px; margin-top: 4px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; }
+  button { margin-top: 20px; background: #2e7d32; color: #fff; border: none; padding: 10px 24px; border-radius: 6px; font-size: 15px; cursor: pointer; }
+  button:hover { background: #256428; }
+  .result-box { margin-top: 20px; padding: 18px; border-radius: 8px; }
+  .suitable { background: #e8f5e9; border: 1px solid #2e7d32; }
+  .not-suitable { background: #fdecea; border: 1px solid #c62828; }
+  .badge { display: inline-block; background: #2e7d32; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #eee; }
+  img { max-width: 100%; border-radius: 8px; }
+  ul { padding-left: 20px; }
+</style>
+</head>
+<body>
+<nav>
+  <span class="brand">🌾 OptiCrop</span>
+  <a href="/">Home</a>
+  <a href="/recommend">Recommend Crop</a>
+  <a href="/suitability">Suitability Checker</a>
+  <a href="/dashboard">Dashboard</a>
+</nav>
+<div class="container">
+  {% block content %}{% endblock %}
+</div>
+</body>
+</html>

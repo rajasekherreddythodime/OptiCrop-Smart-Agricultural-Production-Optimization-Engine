@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Data Analysis Dashboard</h1>
+  <p>Insights derived from the training dataset and the trained model.</p>
+</div>
+
+<div class="card">
+  <h2>Crop Distribution</h2>
+  <img src="data:image/png;base64,{{ charts.distribution }}">
+</div>
+
+<div class="card">
+  <h2>Feature Importance</h2>
+  <img src="data:image/png;base64,{{ charts.importance }}">
+  <p>Rainfall and humidity tend to be the strongest predictors of crop type,
+     followed by potassium and phosphorous levels.</p>
+</div>
+
+<div class="card">
+  <h2>Feature Correlation Heatmap</h2>
+  <img src="data:image/png;base64,{{ charts.correlation }}">
+  <p><b>Policy insight:</b> Phosphorous and Potassium are strongly correlated,
+     suggesting fertilizer programs could bundle P-K recommendations.
+     Temperature and humidity show a mild relationship, useful for
+     region-specific irrigation planning.</p>
+</div>
+{% endblock %}

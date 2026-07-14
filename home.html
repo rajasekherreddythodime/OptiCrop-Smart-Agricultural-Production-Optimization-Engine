@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Smart Agricultural Production Optimization Engine</h1>
+  <p>OptiCrop uses a machine learning model trained on soil and climate data
+     (Nitrogen, Phosphorous, Potassium, temperature, humidity, pH, rainfall)
+     to help farmers and researchers make better crop decisions.</p>
+  <ul>
+    <li><b>Crop Recommendation</b> — enter your field's conditions and get the best-suited crop.</li>
+    <li><b>Suitability Checker</b> — pick a crop and see if your conditions match it.</li>
+    <li><b>Dashboard</b> — explore data insights: crop distribution, feature importance, correlations.</li>
+  </ul>
+  <p>Model: Random Forest Classifier · Accuracy: ~96% on held-out test data.</p>
+</div>
+{% endblock %}

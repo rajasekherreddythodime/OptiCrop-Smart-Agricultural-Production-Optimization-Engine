@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Suitability Checker{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Crop Suitability Checker</h1>
+  <p>Select a crop and enter your field conditions to check suitability:</p>
+  <form method="POST">
+    <label>Crop</label>
+    <select name="crop" required>
+      {% for c in crops %}
+      <option value="{{ c }}" {% if result and result.crop==c %}selected{% endif %}>{{ c }}</option>
+      {% endfor %}
+    </select>
+    <label>Nitrogen (N, kg/ha)</label>
+    <input type="number" step="any" name="N" required>
+    <label>Phosphorous (P, kg/ha)</label>
+    <input type="number" step="any" name="P" required>
+    <label>Potassium (K, kg/ha)</label>
+    <input type="number" step="any" name="K" required>
+    <label>Temperature (°C)</label>
+    <input type="number" step="any" name="temperature" required>
+    <label>Humidity (%)</label>
+    <input type="number" step="any" name="humidity" required>
+    <label>pH value</label>
+    <input type="number" step="any" name="ph" required>
+    <label>Rainfall (mm)</label>
+    <input type="number" step="any" name="rainfall" required>
+    <button type="submit">Check Suitability</button>
+  </form>
+</div>
+
+{% if result %}
+  {% if result.error %}
+    <div class="card result-box not-suitable"><b>Error:</b> {{ result.error }}</div>
+  {% else %}
+    <div class="card result-box {{ 'suitable' if result.verdict=='Suitable' else 'not-suitable' }}">
+      <h2>{{ result.crop }}: {{ result.verdict }}</h2>
+      <ul>
+        {% for line in result.explanation %}
+        <li>{{ line }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+{% endif %}
+{% endblock %}
